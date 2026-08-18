@@ -1,0 +1,64 @@
+{
+  "name": "abla-tmlanguage",
+  "displayName": "Abla Language Grammar",
+  "description": "TextMate syntax highlighting for the Abla programming language",
+  "version": "0.1.0",
+  "publisher": "andrebaltazar8",
+  "license": "MIT",
+  "homepage": "https://abla.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AndreBaltazar8/abla-tmlanguage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/AndreBaltazar8/abla-tmlanguage/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "abla",
+    "grammar",
+    "syntax-highlighting",
+    "textmate"
+  ],
+  "files": [
+    "syntaxes",
+    "language-configuration.json",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "validate": "npm test && npm pack --dry-run"
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "abla",
+        "aliases": [
+          "Abla",
+          "abla"
+        ],
+        "extensions": [
+          ".ab"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "abla",
+        "scopeName": "source.abla",
+        "path": "./syntaxes/abla.tmLanguage.json"
+      }
+    ]
+  },
+  "devDependencies": {
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.2.0"
+  }
+}

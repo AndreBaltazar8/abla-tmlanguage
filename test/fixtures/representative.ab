@@ -1,0 +1,28 @@
+import "abla/json"
+
+/// A representative declaration with ownership and interpolation.
+@rpc("public")
+trusted noescape fun greet(own name: string, count: int = 1): string {
+    /* Outer comment
+       /* nested comment */
+    */
+    val prefix: string = "Hello, $name"
+    val detail = "${prefix}: ${count + 0x10}"
+    detail
+}
+
+resource class Greeting(val message: string) {
+    fun render: string = this.message
+}
+
+compile fun answer: int = 40 + 2
+
+fun main: int {
+    val frozen = #$json {"value": 20}
+    val ratio: float = 1_024.5e-2
+    val values: array<int> = [frozen.getInt("value"), answer()]
+    when (values[0]) {
+        0 -> 0
+        else -> values[0]
+    }
+}
