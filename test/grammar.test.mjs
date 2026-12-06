@@ -106,3 +106,18 @@ test("braced string interpolation resumes the surrounding string", () => {
   assertScope(lines, "nested", "string.quoted.double.abla")
   assertScope(lines, "after", "string.quoted.double.abla")
 })
+
+test("enums, character literals, downTo and step, sealed and is are scoped", async () => {
+  const lines = tokenize(await readFile(fixturePath, "utf8"))
+
+  assertScope(lines, "enum", "storage.type.declaration.abla")
+  assertScope(lines, "Button", "entity.name.type.abla")
+  assertScope(lines, "sealed", "storage.modifier.abla")
+  assertScope(lines, "'\\n'", "constant.character.abla")
+  assertScope(lines, "'a'", "constant.character.abla")
+  assertScope(lines, "'\\x41'", "constant.character.abla")
+  assertScope(lines, "downTo", "keyword.control.abla")
+  assertScope(lines, "step", "keyword.control.abla")
+  const words = tokenize("val step = 3\nval next = step + 1\nif (step in xs) {}")
+  for (const word of [0, 1, 2]) assert.ok(!scopesAt(words, "step", word).includes("keyword.control.abla"), `a variable named step is no keyword (${word})`)
+})

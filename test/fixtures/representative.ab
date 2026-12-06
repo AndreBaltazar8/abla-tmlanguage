@@ -26,3 +26,15 @@ fun main: int {
         else -> values[0]
     }
 }
+
+enum Button { Sm, Md = 5 }
+sealed interface Shape
+fun letters(): int {
+    val newline = '\n'
+    val letter = 'a'
+    val hex = '\x41'
+    var total = 0
+    for (k in 9 downTo 0 step 3) total = total + k
+    val (first, second) = pair
+    return total
+}

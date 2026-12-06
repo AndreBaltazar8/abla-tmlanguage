@@ -13,6 +13,9 @@
       "include": "#strings"
     },
     {
+      "include": "#characters"
+    },
+    {
       "include": "#declarations"
     },
     {
@@ -129,6 +132,10 @@
         }
       ]
     },
+    "characters": {
+      "name": "constant.character.abla",
+      "match": "'(?:[^'\\\\\\n]|\\\\(?:x[0-9A-Fa-f]{2}|u\\{[0-9A-Fa-f]{1,6}\\}|[^\\n]))'"
+    },
     "braced-interpolation": {
       "name": "meta.interpolation.abla",
       "begin": "(\\$)(\\{)",
@@ -198,6 +205,28 @@
         },
         {
           "match": "\\b(class|interface)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.declaration.abla"
+            },
+            "2": {
+              "name": "entity.name.type.abla"
+            }
+          }
+        },
+        {
+          "match": "\\b(enum)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.declaration.abla"
+            },
+            "2": {
+              "name": "entity.name.type.abla"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(type)\\s+([A-Za-z_][A-Za-z0-9_]*)(?=\\s*=)",
           "captures": {
             "1": {
               "name": "storage.type.declaration.abla"
@@ -308,11 +337,11 @@
         },
         {
           "name": "keyword.control.abla",
-          "match": "\\b(?:await|break|continue|defer|do|else|for|if|in|return|until|when|while|yield)\\b"
+          "match": "\\b(?:as|await|break|continue|defer|do|else|for|if|in|is|return|until|when|while|yield)\\b"
         },
         {
           "name": "storage.modifier.abla",
-          "match": "\\b(?:abstract|compile|extern|noescape|own|resource|trusted)\\b"
+          "match": "\\b(?:abstract|compile|export|extern|noescape|own|private|resource|sealed|trusted)\\b"
         },
         {
           "name": "keyword.other.abla",
@@ -321,6 +350,10 @@
         {
           "name": "storage.type.abla",
           "match": "\\b(?:class|fun|interface|val|var)\\b"
+        },
+        {
+          "name": "keyword.control.abla",
+          "match": "\\b(?:downTo|step)\\b(?=\\s+(?!in\\b)[A-Za-z0-9_(\\-])"
         }
       ]
     },
